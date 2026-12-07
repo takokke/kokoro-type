@@ -1,7 +1,8 @@
 import { StartButtons } from "@/components/StartButtons";
 import { GROUP_ORDER, GROUPS } from "@/data/groups";
 import { AXES, QUESTIONS } from "@/data/questions";
-import { groupStyle } from "@/lib/site";
+import { LineShareButton } from "@/components/ShareButtons";
+import { groupStyle, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -64,6 +65,18 @@ export default function Home() {
           <li>迷ったら直感で。「わからない」はなるべく少なめがおすすめです。</li>
           <li>全{QUESTIONS.length}問。途中でページを閉じても、続きから再開できます。</li>
         </ul>
+      </section>
+
+      <section className="rounded-3xl bg-[#eefaf2] p-6 text-center">
+        <h2 className="font-bold">友だちにも教えよう</h2>
+        <p className="mt-1 text-sm text-ink-soft">見せ合うと、意外な一面が見つかるかも。</p>
+        <div className="mx-auto mt-4 flex max-w-xs">
+          <LineShareButton
+            url={`${SITE_URL}/`}
+            text={`${QUESTIONS.length}問・約1分でわかる性格診断「${SITE_NAME}」。あなたは16タイプのどれ？`}
+            label="LINEで友だちに教える"
+          />
+        </div>
       </section>
     </div>
   );
