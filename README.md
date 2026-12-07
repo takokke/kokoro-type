@@ -3,6 +3,10 @@
 32問の質問で16タイプを判定する性格診断アプリ（Next.js App Router / TypeScript / Tailwind CSS v4）。
 DBなし・すべてクライアント側で完結します。
 
+**🌐 公開URL：https://kokoro-type.vercel.app**
+
+`main` ブランチへの push で Vercel に自動デプロイされます。
+
 ## 開発
 
 ```bash
