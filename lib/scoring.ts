@@ -27,7 +27,7 @@ function oppositeOf(axis: Axis, pole: Pole): Pole {
   return info.left.pole === pole ? info.right.pole : info.left.pole;
 }
 
-/** 回答が指している側の文字（「どちらでもない」なら null） */
+/** 回答が指している側の文字（「わからない」なら null） */
 function favoredPole(q: Question, value: LikertValue): Pole | null {
   if (value === 0) return null;
   return value > 0 ? q.agreePole : oppositeOf(q.axis, q.agreePole);
@@ -36,7 +36,7 @@ function favoredPole(q: Question, value: LikertValue): Pole | null {
 /**
  * 50%ちょうどのときの判定
  * 1. 指標ごとの決め手の質問で、回答が指している側
- * 2. 決め手の質問が「どちらでもない」なら後ろの文字（I/N/F/P）
+ * 2. 決め手の質問が「わからない」なら後ろの文字（I/N/F/P）
  */
 function breakTie(axis: Axis, items: { q: Question; v: LikertValue }[]): Pole {
   const decider = items.find(({ q }) => q.tiebreaker);

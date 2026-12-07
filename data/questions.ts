@@ -65,7 +65,7 @@ export const QUESTIONS: Question[] = [
 export const LIKERT_OPTIONS = [
   { value: 2, label: "そう思う" },
   { value: 1, label: "どちらかといえばそう思う" },
-  { value: 0, label: "どちらでもない" },
+  { value: 0, label: "わからない" },
   { value: -1, label: "どちらかといえばそう思わない" },
   { value: -2, label: "そう思わない" },
 ] as const;

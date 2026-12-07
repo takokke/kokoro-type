@@ -47,7 +47,7 @@ describe("diagnose", () => {
     });
   });
 
-  it("全部「どちらでもない」なら既定値の INFP", () => {
+  it("全部「わからない」なら既定値の INFP", () => {
     expect(diagnose(fill(0)).type).toBe("INFP");
   });
 

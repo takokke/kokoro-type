@@ -61,7 +61,7 @@ export default function Home() {
         <h2 className="text-base font-bold text-ink">診断のコツ</h2>
         <ul className="mt-3 list-disc space-y-1 pl-5">
           <li>「こうありたい」ではなく、ふだんの自分に近いほうを選んでください。</li>
-          <li>迷ったら直感で。「どちらでもない」はなるべく少なめがおすすめです。</li>
+          <li>迷ったら直感で。「わからない」はなるべく少なめがおすすめです。</li>
           <li>全{QUESTIONS.length}問。途中でページを閉じても、続きから再開できます。</li>
         </ul>
       </section>
