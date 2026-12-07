@@ -85,7 +85,7 @@ export function QuizRunner() {
       </div>
 
       {/* 質問 */}
-      <div key={index} className="animate-pop-in rounded-3xl bg-white p-6 shadow-sm sm:p-8">
+      <div key={index} className="animate-pop-in rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <h1 className="min-h-[4.5em] text-lg leading-relaxed font-bold sm:text-xl">{question.text}</h1>
 
         <fieldset className="mt-6">
@@ -99,7 +99,7 @@ export function QuizRunner() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => answer(opt.value)}
-                  className={`flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left font-bold transition active:scale-[0.98] ${
+                  className={`flex items-center gap-2.5 rounded-2xl border-2 px-3.5 py-3.5 text-left font-bold transition active:scale-[0.98] ${
                     selected
                       ? "border-accent-deep bg-[#fff0f3] text-accent-deep"
                       : "border-line bg-white hover:border-accent hover:bg-[#fff8fa]"

@@ -6,7 +6,7 @@ export type Answers = (LikertValue | null)[];
 
 export interface AxisScore {
   axis: Axis;
-  /** -16〜+16。プラスなら前の文字（E/S/T/J）寄り */
+  /** -4〜+4（1指標2問×最大2点）。プラスなら前の文字（E/S/T/J）寄り */
   sum: number;
   /** 前の文字側の割合（0〜100の整数） */
   leftPercent: number;
@@ -35,27 +35,16 @@ function favoredPole(q: Question, value: LikertValue): Pole | null {
 
 /**
  * 50%ちょうどのときの判定
- * 1. 「とても〜」(±2) の強い回答がどちらに多いか
- * 2. それも同数なら、指標ごとの決め手の質問の回答
- * 3. それも「どちらでもない」なら後ろの文字（I/N/F/P）
+ * 1. 指標ごとの決め手の質問で、回答が指している側
+ * 2. 決め手の質問が「どちらでもない」なら後ろの文字（I/N/F/P）
  */
 function breakTie(axis: Axis, items: { q: Question; v: LikertValue }[]): Pole {
-  const info = AXES.find((a) => a.id === axis)!;
-  let strongLeft = 0;
-  let strongRight = 0;
-  for (const { q, v } of items) {
-    if (Math.abs(v) !== MAX_PER_QUESTION) continue;
-    if (favoredPole(q, v) === info.left.pole) strongLeft++;
-    else strongRight++;
-  }
-  if (strongLeft !== strongRight) return strongLeft > strongRight ? info.left.pole : info.right.pole;
-
   const decider = items.find(({ q }) => q.tiebreaker);
   if (decider) {
     const pole = favoredPole(decider.q, decider.v);
     if (pole) return pole;
   }
-  return info.right.pole;
+  return AXES.find((a) => a.id === axis)!.right.pole;
 }
 
 export function scoreAxis(axis: Axis, answers: Answers, questions: Question[] = QUESTIONS): AxisScore {

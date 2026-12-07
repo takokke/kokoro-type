@@ -14,7 +14,7 @@ const zenMaru = Zen_Maru_Gothic({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME}｜32問でわかる16タイプ性格診断`,
+    default: `${SITE_NAME}｜8問でわかる16タイプ性格診断`,
     template: `%s｜${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,

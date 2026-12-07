@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 export default async function Image() {
   return renderOgImage({
-    eyebrow: "32問・約5分",
+    eyebrow: "8問・約1分",
     title: "16 TYPES",
     subtitle: "あなたのココロはどのタイプ？",
     caption: "強み・弱み・向いている仕事・相性までわかる性格診断",

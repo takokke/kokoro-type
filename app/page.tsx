@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <div className="space-y-12">
       <section className="text-center">
-        <p className="text-sm font-bold tracking-widest text-accent-deep">32問・約5分</p>
+        <p className="text-sm font-bold tracking-widest text-accent-deep">8問・約1分</p>
         <h1 className="mt-3 text-3xl leading-snug font-bold sm:text-4xl">
           あなたのココロは
           <br />
