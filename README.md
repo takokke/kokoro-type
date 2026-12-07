@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ココロタイプ診断
 
-## Getting Started
+32問の質問で16タイプを判定する性格診断アプリ（Next.js App Router / TypeScript / Tailwind CSS v4）。
+DBなし・すべてクライアント側で完結します。
 
-First, run the development server:
+## 開発
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm test         # 採点ロジックのテスト（Vitest）
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 構成
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| パス | 内容 |
+|---|---|
+| `data/questions.ts` | 指標の定義・32問・5段階の選択肢 |
+| `data/types.ts` | 16タイプの説明（名前・特徴・強み・弱み・仕事・相性） |
+| `data/groups.ts` | 4グループの名前とテーマカラー |
+| `lib/scoring.ts` | 採点ロジック（逆転項目・％計算・50%時の判定） |
+| `lib/storage.ts` | localStorage（回答の途中経過・前回の結果） |
+| `lib/og.tsx` | OGP画像の共通レイアウト（ビルド時に生成） |
+| `proxy.ts` | `/result/[type]` の検証（小文字→大文字リダイレクト、不正なタイプは404） |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 採点ルール
 
-## Learn More
+- 回答は +2〜−2 で採点。各指標8問のうち4問は後ろの文字（I/N/F/P）側の逆転項目で、符号を反転して合計します。
+- 合計（−16〜+16）を `(sum + 16) / 32` で前の文字側の％に変換します。
+- 合計がちょうど0（50%）のときは「強い回答（±2）が多い側」→「決め手の質問の回答」→「後ろの文字」の順に決め、画面には「バランス型」と表示します。
 
-To learn more about Next.js, take a look at the following resources:
+## Vercel へのデプロイ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. GitHub にリポジトリを作って push する
+2. Vercel で「Add New → Project」からリポジトリをインポート（設定はデフォルトのままでOK）
+3. 独自ドメインを使う場合は、環境変数 `NEXT_PUBLIC_SITE_URL`（例：`https://example.com`）を設定する。
+   未設定なら Vercel の本番URL（`VERCEL_PROJECT_PRODUCTION_URL`）がOGP・シェアURLに使われます。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+OGP画像のフォント（Zen Maru Gothic）はビルド時に Google Fonts から必要な文字だけ取得します。
