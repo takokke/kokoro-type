@@ -20,7 +20,7 @@ export function XShareButton({ url, text, className = "" }: ShareProps) {
 }
 
 export function LineShareButton({ url, text, className = "", label = "LINEで送る" }: ShareProps & { label?: string }) {
-  const href = `https://social-plugin.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+  const href = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={`${base} bg-[#06C755] ${className}`}>
       <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden>
