@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Zen_Maru_Gothic } from "next/font/google";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <p>この診断はエンターテインメントを目的としたオリジナルの性格診断です。</p>
           <p className="mt-1">© 2026 {SITE_NAME}</p>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
